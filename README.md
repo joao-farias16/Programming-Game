@@ -20,6 +20,7 @@ Jogo educacional para o ensino de **lógica de programação** e **fundamentos d
   - [Modo Desafio](#modo-desafio)
   - [Sistema de dicas](#sistema-de-dicas)
   - [Pontuação e nota](#pontuação-e-nota)
+  - [Áudio](#áudio)
   - [Salvamento do progresso](#salvamento-do-progresso)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Scripts](#scripts)
@@ -65,7 +66,8 @@ Quem está começando a programar costuma ter dificuldade com a sintaxe e com a 
 - **Modo Desafio** com 8 exercícios de código completo, editor com várias linhas e tela de conclusão.
 - **Sistema de dicas** em três níveis (leve, intermediária e direta).
 - **Pontuação por fase** e **nota geral** de 0 a 10, exibida na seleção de fases e na seleção de desafios.
-- **Configurações**: ligar/desligar som, volume (baixo, médio e alto), tela cheia e reset do progresso com confirmação.
+- **Áudio**: música ambiente (Lofi) em loop, som de clique do mouse e efeitos sonoros de acerto e erro.
+- **Configurações**: ligar/desligar som, volume da música (baixo, médio e alto), tela cheia e reset do progresso com confirmação.
 - **Salvamento automático** do progresso e das configurações em arquivo JSON.
 - **Transição em fade** entre as telas.
 - **Ajuste automático da janela** à resolução do monitor, mantendo a proporção 16:9 (base 1920×1080).
@@ -92,6 +94,7 @@ Pelos exercícios implementados nas fases e nos desafios, o jogo trabalha os seg
 |---|---|
 | [GameMaker](https://gamemaker.io/) | Engine e IDE de desenvolvimento (projeto criado na versão `2024.14.4.222`) |
 | GML (GameMaker Language) | Linguagem usada em toda a lógica do jogo |
+| Áudio (`.ogg` e `.mp3`) | Música ambiente e efeitos sonoros, reproduzidos com as funções de áudio do GameMaker |
 | JSON | Formato do arquivo de salvamento (`save.json`) |
 | Git e GitHub | Versionamento e colaboração entre os integrantes |
 
@@ -103,10 +106,11 @@ O jogo é construído com os recursos padrão do GameMaker:
 
 - **Rooms (salas)**: cada tela do jogo é uma sala (menu, seleção de fases, cada fase, cada desafio, telas de conclusão etc.);
 - **Objects (objetos)**: botões, áreas de resposta, lâmpadas de dica, cabeçalhos e controladores, com a lógica escrita em eventos GML (`Create`, `Step`, `Draw`, `Mouse`, `Alarm`);
-- **Scripts**: funções reutilizáveis para pontuação, nota, validação de código e salvamento;
-- **Sprites**: todas as imagens do jogo, incluindo fundos das fases, botões, ícones e dicas.
+- **Scripts**: funções reutilizáveis para pontuação, nota, validação de código, áudio e salvamento;
+- **Sprites**: todas as imagens do jogo, incluindo fundos das fases, botões, ícones e dicas;
+- **Sounds (sons)**: música ambiente e efeitos sonoros.
 
-O objeto `OGlobal` é **persistente** e fica na sala inicial. Ele cria as variáveis globais (fases desbloqueadas/concluídas, desafios concluídos, configurações e pontuação), ajusta o tamanho da janela e carrega o save existente.
+O objeto `OGlobal` é **persistente** e fica na sala inicial. Ele cria as variáveis globais (fases desbloqueadas/concluídas, desafios concluídos, configurações e pontuação), ajusta o tamanho da janela, carrega o save existente e inicia a música ambiente.
 
 ### Navegação entre telas
 
@@ -183,6 +187,18 @@ nota = (pontuação total / (fases concluídas × 3000)) × 10
 
 O resultado é arredondado para múltiplos de 0,5 e limitado entre 0 e 10.
 
+### Áudio
+
+| Som | Uso |
+|---|---|
+| `Lofi` | Música ambiente, tocada em loop desde o início do jogo |
+| `click_003` | Clique do mouse (tocado pelo `OGlobal`) |
+| `drop_001` | Som ao clicar no botão **Modo Desafio** |
+| `confirmation_002` | Resposta correta (fases e desafios) |
+| `back_002` | Resposta incorreta (fases e desafios) |
+
+Na tela de configurações, o botão de som liga/desliga a música e os botões de volume ajustam seu nível (baixo `0.3`, médio `0.6` e alto `1.0`). O script `aplicar_volume` aplica a configuração à música, e a função `tocar_resposta` (em `scr_respostas`) toca o efeito de acerto ou erro.
+
 ### Salvamento do progresso
 
 O progresso é salvo automaticamente no arquivo `save.json` sempre que o jogador conclui uma fase ou desafio, acerta uma resposta, altera uma configuração ou reseta o jogo. Ao abrir o jogo, o arquivo é carregado; se ele não existir, um novo é criado com os valores iniciais.
@@ -236,7 +252,8 @@ Programming Game/
 │   └── DesafiosConcluidos/
 ├── scripts/               # Funções reutilizáveis em GML
 ├── sprites/               # Imagens do jogo (fundos, botões, ícones, dicas)
-├── options/               # Configurações de plataforma do GameMaker
+├── sounds/                # Música ambiente e efeitos sonoros
+├── options/               # Configurações de plataforma do GameMaker (inclui o ícone do jogo no Windows)
 └── README.md
 ```
 
@@ -253,6 +270,8 @@ Programming Game/
 | `scr_validar_desafio` | Valida a estrutura do código dos desafios 2, 3, 4, 7 e 8 |
 | `scr_salvar_jogo` | Grava progresso e configurações em `save.json` |
 | `scr_carregar_jogo` | Lê `save.json` e aplica os dados ao jogo |
+| `scr_aplicar_volume` | Aplica o volume e o estado do som à música ambiente (função `aplicar_volume`) |
+| `scr_respostas` | Toca o efeito sonoro de acerto ou erro (função `tocar_resposta`) |
 
 ## Pré-requisitos
 
@@ -301,7 +320,7 @@ O executável é gerado com o nome `PyQuest.exe`, conforme definido nas configur
 
 🚧 **Em desenvolvimento.**
 
-Já estão implementadas as 32 fases, o Modo Desafio com 8 desafios, o sistema de dicas, a pontuação com nota, a tela de ajuda, as configurações e o salvamento do progresso. Ajustes e correções continuam sendo feitos ao longo do desenvolvimento do TCC.
+Já estão implementadas as 32 fases, o Modo Desafio com 8 desafios, o sistema de dicas, a pontuação com nota, a tela de ajuda, a música e os efeitos sonoros, as configurações e o salvamento do progresso. Ajustes e correções continuam sendo feitos ao longo do desenvolvimento do TCC.
 
 ## Integrantes
 
