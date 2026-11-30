@@ -17,13 +17,8 @@ if (instance_exists(SAreaResposta_Desafio5)) {
     // Se ainda está testando o código:
     else {
         
-        var comando = scr_normalizar_codigo(SAreaResposta_Desafio5.texto_digitado);
-        
-        // Respostas aceitas (variações válidas do código corrigido)
-        var resposta_1 = scr_normalizar_codigo("contador = 10\nwhile contador >= 1:\nprint(contador)\ncontador -= 1\nprint(\"lancamento\")");
-        
-        // Resposta correta
-        if (comando == resposta_1) {
+        // Verifica a resposta utilizando critérios de validação
+		if (scr_validar_desafio(5, SAreaResposta_Desafio5.texto_digitado)) {
             
 			tocar_resposta(true);
             SAreaResposta_Desafio5.estado_atual = ESTADO_FASE.ACERTO;

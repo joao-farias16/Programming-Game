@@ -17,13 +17,8 @@ if (instance_exists(SAreaResposta_Desafio1)) {
     // Se ainda está testando o código:
     else {
         
-        var comando = scr_normalizar_codigo(SAreaResposta_Desafio1.texto_digitado);
-        
-        // Respostas aceitas (variações válidas do código corrigido)
-        var resposta_1 = scr_normalizar_codigo("palavra = \"arara\"\nif palavra == palavra[::-1]:\nprint(\"e um palindromo\")\nelse:\nprint(\"nao e um palindromo\")");
-        
-        // Resposta correta
-        if (comando == resposta_1) {
+        // Verifica a resposta utilizando critérios de validação
+		if (scr_validar_desafio(1, SAreaResposta_Desafio1.texto_digitado)) {
             
 			tocar_resposta(true);
             SAreaResposta_Desafio1.estado_atual = ESTADO_FASE.ACERTO;

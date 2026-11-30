@@ -17,18 +17,13 @@ if (instance_exists(SAreaResposta_Desafio6)) {
     // Se ainda está testando o código:
     else {
         
-        var comando = scr_normalizar_codigo(SAreaResposta_Desafio6.texto_digitado);
-        
-        // Respostas aceitas (variações válidas do código corrigido)
-        var resposta_1 = scr_normalizar_codigo("nota = 7.5\nif nota >= 9:\nclassificacao = \"a\"\nelif nota >= 7:\nclassificacao = \"b\"\nelif nota >= 5:\nclassificacao = \"c\"\nelse:\nclassificacao = \"d\"\nprint(classificacao)");
-        
-        // Resposta correta
-        if (comando == resposta_1) {
+        // Verifica a resposta utilizando critérios de validação
+		if (scr_validar_desafio(6, SAreaResposta_Desafio6.texto_digitado)) {
             
 			tocar_resposta(true);
             SAreaResposta_Desafio6.estado_atual = ESTADO_FASE.ACERTO;
 			
-			scr_pontos_confirmar_acerto(SAreaResposta_Desafio5, "");
+			scr_pontos_confirmar_acerto(SAreaResposta_Desafio6, "");
             
         } 
         else {
